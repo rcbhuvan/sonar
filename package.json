@@ -1,0 +1,80 @@
+{
+  "name": "sonar-guardian",
+  "displayName": "Sonar Guardian",
+  "description": "AI-powered SonarQube analysis and auto-fixer for VS Code powered by GitHub Copilot. Fixes bugs, code smells, vulnerabilities and hotspots before your CI/CD pipeline runs.",
+  "version": "0.0.1",
+  "publisher": "rcbhuvan",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Linters", "Testing", "Other"],
+  "keywords": ["sonarqube", "sonar", "code quality", "bugs", "code smells", "vulnerabilities", "copilot", "scanner"],
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rcbhuvan/sonar"
+  },
+  "license": "MIT",
+  "extensionDependencies": [
+    "github.copilot-chat"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sonar.scan",
+        "title": "Sonar: Scan Workspace for Issues"
+      },
+      {
+        "command": "sonar.applyFixes",
+        "title": "Sonar: Apply Queued Fixes"
+      },
+      {
+        "command": "sonar.report",
+        "title": "Sonar: Show Quality Gate Report"
+      },
+      {
+        "command": "sonar.listModels",
+        "title": "Sonar: List Available Models"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "sonar.guardian",
+        "name": "sonar",
+        "description": "SonarQube analysis agent — scan, fix and ask about code quality issues",
+        "isSticky": true,
+        "commands": [
+          { "name": "scan",    "description": "Scan workspace for bugs, code smells and vulnerabilities" },
+          { "name": "fix",     "description": "Apply all queued fixes" },
+          { "name": "report",  "description": "Show quality gate score and report" },
+          { "name": "explain", "description": "Explain a specific Sonar rule or finding" }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.3.0",
+    "@typescript-eslint/parser": "^8.3.0",
+    "eslint": "^9.9.1",
+    "typescript": "^5.4.5",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1"
+  }
+}

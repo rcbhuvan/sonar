@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+.vscode-test.mjs
+node_modules/**
+src/**
+.gitignore
+tsconfig.json
+eslint.config.mjs
+vsc-extension-quickstart.md
+CHANGELOG.md
+out/test/**
+out/**/*.map
